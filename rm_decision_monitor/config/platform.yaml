@@ -1,0 +1,48 @@
+ui:
+  width: 1280
+  height: 800
+  fps: 45
+map:
+  # Optional: reuse a top-down PNG exported from your EXISTING simulator.
+  image: assets/map.png
+  # World frame bounds (meters), aligned to image edges.
+  x_min: -10
+  x_max: 10
+  y_min: -7
+  y_max: 7
+storage:
+  path: data/platform.db
+  queue_capacity: 8192
+  snapshot_hz: 2
+ros:
+  node_name: decision_test_monitor
+  # All subscriptions are READ ONLY. Replace names with your actual topics.
+  # ROS2 communicates via DDS through your chosen RMW implementation.
+  subscriptions:
+    - topic: /robot_1/odom
+      adapter: odometry
+      type: nav_msgs/msg/Odometry
+      entity: robot_1
+      depth: 10
+      reliability: best_effort
+    - topic: /robot_2/pose
+      adapter: pose_stamped
+      type: geometry_msgs/msg/PoseStamped
+      entity: robot_2
+      depth: 10
+      reliability: reliable
+    - topic: /diagnostics
+      adapter: diagnostics
+      type: diagnostic_msgs/msg/DiagnosticArray
+      depth: 10
+      reliability: reliable
+    - topic: /decision/status_text
+      adapter: text
+      type: std_msgs/msg/String
+      depth: 10
+      reliability: reliable
+    - topic: /clock
+      adapter: clock
+      type: rosgraph_msgs/msg/Clock
+      depth: 10
+      reliability: best_effort

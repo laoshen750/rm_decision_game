@@ -1,0 +1,6 @@
+pygame>=2.5,<3
+PyYAML>=6,<7
+# ROS2 live mode additionally requires the system ROS2 distribution packages:
+#   rclpy, rosidl_runtime_py, geometry_msgs, nav_msgs,
+#   diagnostic_msgs, std_msgs, rosgraph_msgs
+# These are installed via apt/ROS2 tooling, not this pip requirements file.
