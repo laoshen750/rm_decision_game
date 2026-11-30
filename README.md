@@ -1,13 +1,13 @@
-# DDS Decision Monitor — 独立运行的决策软件测试观察平台
+# RM Decision Monitor — 独立运行的决策软件测试观察平台
 
-**定位：** 不重建任何三维物理仿真、点云、避障和 Nav2；只从你现有 ROS2 项目**原生 DDS 订阅**状态，显示、存储与离线回放。Pygame 是独立 GUI 进程，ROS2 仿真及其算法继续按原来的方式运行。本工程**只读**，不发送运动控制、武器控制、导航目标或对抗策略指令。
+**定位：** 不重建任何三维物理仿真、点云、避障和 Nav2；只从现有 ROS2 项目**原生 DDS 订阅**状态，显示、存储与离线回放。解耦测试平台与算法栈、仿真环境。Pygame 是独立 GUI 进程，ROS2 仿真及其算法继续按原来的方式运行。本工程**只读**，不发送运动控制、武器控制、导航目标或对抗策略指令。
 
-## 1. DDS 解耦的准确含义
+## 1. DDS 解耦
 
-- `ros_interface.py` 通过 `rclpy` 创建 ROS2 Node + Executor，底层通过 `rmw` 使用 DDS（例如 Cyclone DDS / Fast DDS），**没有 rosbridge / WebSocket / JSON 协议网关**。
-- 这叫“ROS2 原生 DDS 通信”，**不等同于**不依赖 ROS2 的“直接调用 CycloneDDS Python API 订阅裸 DDS Topic”。如果原项目使用 ROS2，优先前者，兼容 ROS2 类型支持、Topic 命名和 QoS。
+- `ros_interface.py` 通过 `rclpy` 创建 ROS2 Node + Executor，底层通过 `rmw` 使用 DDS，**没有使用 rosbridge / WebSocket**。
+- 使用“ROS2 原生 DDS 通信”做最小化开发。
 - **独立进程、独立代码仓库**，但 `--live` 的运行机器必须装有与原工程兼容的 ROS2 环境及消息接口包；网络须支持 DDS 发现与通信。
-- 原 ROS2 项目不必导入或调用本平台模块；只需已有可订阅的 Topic。自定义 `*.msg` 需要在平台环境安装相同的接口定义，并在适配层扩展 `get_message` 路径。
+- ROS2 项目不必导入或调用本平台模块；只需已有可订阅的 Topic。自定义 `*.msg` 需要在平台环境安装相同的接口定义，并在适配层扩展 `get_message` 路径。
 
 ## 2. 目录
 
@@ -26,7 +26,7 @@ requirements.txt        # 非 ROS 依赖
 
 ## 3. 安装与运行
 
-推荐在 **Ubuntu + 与原工程一致的 ROS2 发行版** 运行实时订阅。Python >=3.10。
+对ubuntu和ROS版本无限制。Python >=3.10。
 
 ```bash
 # 在项目根目录，离线模式不需要 ROS2
